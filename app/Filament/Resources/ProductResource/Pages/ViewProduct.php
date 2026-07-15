@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Filament\Resources\ItemResource\Pages;
+namespace App\Filament\Resources\ProductResource\Pages;
 
-use App\Filament\Resources\ItemResource;
+use App\Filament\Resources\ProductResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ViewRecord;
 
-class ViewItem extends ViewRecord
+class ViewProduct extends ViewRecord
 {
-    protected static string $resource = ItemResource::class;
+    protected static string $resource = ProductResource::class;
 
     protected function getHeaderActions(): array
     {

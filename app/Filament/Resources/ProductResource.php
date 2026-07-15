@@ -2,62 +2,62 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\ItemResource\Pages;
-use App\Models\Item;
+use App\Filament\Resources\ProductResource\Pages;
+use App\Models\Product;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
-class ItemResource extends Resource
+class ProductResource extends Resource
 {
-    protected static ?string $model = Item::class;
+    protected static ?string $model = Product::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-archive-box';
+    protected static ?string $navigationIcon = 'heroicon-o-cube';
 
     protected static ?string $navigationGroup = 'Master Data';
 
-    protected static ?string $navigationLabel = 'Barang';
+    protected static ?string $navigationLabel = 'Products';
 
-    protected static ?string $modelLabel = 'Barang';
+    protected static ?string $modelLabel = 'Product';
 
-    protected static ?string $pluralModelLabel = 'Barang';
+    protected static ?string $pluralModelLabel = 'Products';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Informasi Barang')
+                Forms\Components\Section::make('Product Information')
                     ->columns(2)
                     ->schema([
                         Forms\Components\TextInput::make('code')
-                            ->label('Kode Barang')
+                            ->label('Product Code')
                             ->required()
                             ->maxLength(30)
                             ->unique(ignoreRecord: true),
                         Forms\Components\TextInput::make('name')
-                            ->label('Nama Barang')
+                            ->label('Product Name')
                             ->required()
                             ->maxLength(120),
                         Forms\Components\TextInput::make('unit')
-                            ->label('Satuan')
+                            ->label('Unit')
                             ->required()
                             ->maxLength(30),
                         Forms\Components\TextInput::make('price')
-                            ->label('Harga')
+                            ->label('Price')
                             ->required()
                             ->numeric()
                             ->minValue(0)
                             ->prefix('Rp'),
                         Forms\Components\TextInput::make('stock')
-                            ->label('Stok')
+                            ->label('Stock')
                             ->required()
                             ->integer()
                             ->minValue(0),
                         Forms\Components\Textarea::make('description')
-                            ->label('Deskripsi')
+                            ->label('Description')
                             ->maxLength(500)
                             ->columnSpanFull(),
                     ]),
@@ -69,25 +69,25 @@ class ItemResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('code')
-                    ->label('Kode')
+                    ->label('Code')
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('name')
-                    ->label('Nama')
+                    ->label('Name')
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('unit')
-                    ->label('Satuan'),
+                    ->label('Unit'),
                 Tables\Columns\TextColumn::make('price')
-                    ->label('Harga')
+                    ->label('Price')
                     ->money('IDR')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('stock')
-                    ->label('Stok')
+                    ->label('Stock')
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('updated_at')
-                    ->label('Update Terakhir')
+                    ->label('Last Updated')
                     ->dateTime('d M Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -97,10 +97,10 @@ class ItemResource extends Resource
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make()
-                    ->before(function (Item $record): void {
-                        if ($record->sales()->exists()) {
-                            throw \Illuminate\Validation\ValidationException::withMessages([
-                                'record' => 'Barang tidak dapat dihapus karena sudah digunakan transaksi.',
+                    ->before(function (Product $record): void {
+                        if ($record->transactionItems()->exists()) {
+                            throw ValidationException::withMessages([
+                                'record' => 'Product cannot be deleted because it is already used in transactions.',
                             ]);
                         }
                     }),
@@ -111,10 +111,10 @@ class ItemResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListItems::route('/'),
-            'create' => Pages\CreateItem::route('/create'),
-            'view' => Pages\ViewItem::route('/{record}'),
-            'edit' => Pages\EditItem::route('/{record}/edit'),
+            'index' => Pages\ListProducts::route('/'),
+            'create' => Pages\CreateProduct::route('/create'),
+            'view' => Pages\ViewProduct::route('/{record}'),
+            'edit' => Pages\EditProduct::route('/{record}/edit'),
         ];
     }
 }

@@ -2,8 +2,8 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\Item;
-use App\Models\Sale;
+use App\Models\Product;
+use App\Models\Transaction;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
@@ -12,14 +12,14 @@ class StatsOverview extends BaseWidget
     protected function getStats(): array
     {
         return [
-            Stat::make('Master Barang', Item::count())
-                ->description('Total data barang')
-                ->icon('heroicon-o-archive-box'),
-            Stat::make('Transaksi', Sale::count())
-                ->description('Total transaksi penjualan')
+            Stat::make('Products', Product::count())
+                ->description('Total master products')
+                ->icon('heroicon-o-cube'),
+            Stat::make('Transactions', Transaction::count())
+                ->description('Total transactions')
                 ->icon('heroicon-o-shopping-cart'),
-            Stat::make('Total Penjualan', 'Rp '.number_format(Sale::sum('total_amount'), 0, ',', '.'))
-                ->description('Akumulasi nilai transaksi')
+            Stat::make('Total Revenue', 'Rp '.number_format(Transaction::sum('grand_total'), 0, ',', '.'))
+                ->description('Accumulated transaction value')
                 ->icon('heroicon-o-banknotes'),
         ];
     }

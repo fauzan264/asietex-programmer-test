@@ -8,8 +8,8 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('items', function (Blueprint $table): void {
-            $table->id();
+        Schema::create('products', function (Blueprint $table): void {
+            $table->uuid('id')->primary();
             $table->string('code', 30)->unique();
             $table->string('name', 120);
             $table->string('unit', 30);
@@ -22,6 +22,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('items');
+        Schema::dropIfExists('products');
     }
 };

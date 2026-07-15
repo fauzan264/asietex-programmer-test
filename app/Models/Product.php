@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasUuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Item extends Model
+class Product extends Model
 {
-    use HasFactory;
+    use HasFactory, HasUuid;
 
     protected $fillable = [
         'code',
@@ -19,8 +20,8 @@ class Item extends Model
         'description',
     ];
 
-    public function sales(): HasMany
+    public function transactionItems(): HasMany
     {
-        return $this->hasMany(Sale::class);
+        return $this->hasMany(TransactionItem::class);
     }
 }
